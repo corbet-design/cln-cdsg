@@ -1,14 +1,14 @@
 # cdsg: design, graphics
 
-**How exact graphics look.** Charts, diagrams, icons, infographics, and cards made from precise geometry and rules.
+**How exact graphics look.** Charts, diagrams, icons, infographics, cards, callout overlays, and picture markups made from precise geometry and rules.
 
 | | |
 |---|---|
 | Family | `cds` (content design system): what is made to last and what generators draw from |
 | Letter | `g`, graphics |
-| Belongs here | exact graphic styles: charts, diagrams, icons, infographics, cards |
-| Serves | graphics generators and other generators that draw exact graphics (see `cdsa/LOADING.md`) |
-| Does not belong here | shared visual base (`cdsl`, looks); brand marks (`cdsb`, brand); pictures (`cdsi`, images); motion (`cdsm`); wording (`cdst`); decks (`cdsd`), pages (`cdsp`), UI (`cdsu`), CAD (`cdsc`); generated media |
+| Belongs here | exact graphic styles: charts, diagrams, icons, infographics, cards, callout overlays, picture markups |
+| Serves | graphics generators (graphics) and other generators that draw exact graphics (see `cdsa/LOADING.md`) |
+| Does not belong here | shared visual base (`cdsl`, looks); brand marks (`cdsb`, brand); pictures (`cdsi`, images); motion (`cdsm`); wording (`cdst`); decks (`cdsd`), pages (`cdsp`), UI (`cdsu`), CAD (`cdsc`); generated media (generators) |
 
 ## Layout
 

@@ -2,7 +2,7 @@
 contract = 1
 category = "graphic"
 shape = "fields"
-about = "How exact graphics look: charts, diagrams, icons, infographics, cards."
+about = "How exact graphics look: charts, diagrams, icons, infographics, cards, callout overlays, and picture markups."
 
 [[group]]
 id = "essence"
@@ -136,7 +136,7 @@ unit = "px"
 min = 0
 identity = true
 check = "code"
-source = ["svg2", "dtcg", "lucide", "d2-style", "matplotlib"]
+source = ["svg2", "dtcg", "lucide", "d2-style", "matplotlib", "wip"]
 
 [[field]]
 id = "radius"
@@ -154,12 +154,12 @@ source = ["lucide", "d2-style", "vegalite-bar", "slava"]
 [[field]]
 id = "colour-strategy"
 group = "colour"
-about = "How the graphic style deploys colour selectivity across marks and series (drawing hues from the referenced look's accent and palette)."
+about = "How the graphic style deploys colour selectivity across marks and series (drawing hues from the referenced look's accent and palette); pair hue with lightness, pattern, or shape when categories must hold under colour-vision deficiency."
 type = "choice"
 open = true
 identity = true
 check = "model"
-source = ["urban", "carbon-palettes", "axismaps"]
+source = ["urban", "carbon-palettes", "axismaps", "one-shot"]
 values = [
   { id = "accent-highlight", about = "muted neutral context with one focal accent hue for the key series or node" },
   { id = "multi-series", about = "distinct ordered colours across the palette" },
@@ -199,7 +199,7 @@ values = [
 [[field]]
 id = "mark-contrast-min"
 group = "colour"
-about = "Minimum luminance contrast ratio between meaningful non-text marks or strokes and adjacent ground (WCAG 1.4.11 sets 3)."
+about = "Minimum luminance contrast ratio between meaningful non-text marks or strokes and adjacent ground (WCAG 1.4.11 sets 3). Text labels follow look's contrast-min."
 type = "number"
 unit = "ratio"
 min = 1
@@ -218,12 +218,30 @@ type = "choice"
 open = true
 identity = true
 check = "model"
-source = ["urban", "carbon"]
+source = ["urban", "carbon", "video-to-scene"]
 values = [
   { id = "direct", about = "labels placed directly on or next to marks and edges" },
+  { id = "callout", about = "labels offset into open space and joined to marks by leader lines" },
   { id = "legend", about = "identified through a separate legend key" },
-  { id = "mixed", about = "direct labels where clear, with legend or callout fallback" },
+  { id = "mixed", about = "direct labels where clear, with callout or legend fallback" },
   { id = "none", about = "no text labels inside the graphic" },
+]
+
+[[field]]
+id = "label-backing"
+group = "typography"
+about = "Surface or edge treatment behind labels and on-screen words when bare text would clash with marks or imagery."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["one-shot", "video-to-scene", "de-kat-windmill"]
+values = [
+  { id = "none", about = "bare text directly on the canvas ground" },
+  { id = "pill", about = "rounded capsule tag with solid or bordered fill" },
+  { id = "box", about = "rectangular card or badge behind each label" },
+  { id = "scrim", about = "soft translucent wash or blurred glass backing" },
+  { id = "halo", about = "contrasting outline or knock-out edge around glyphs" },
 ]
 
 [[field]]
@@ -275,7 +293,7 @@ values = [
 [[field]]
 id = "number-format"
 group = "typography"
-about = "Default notation style for numeric values on axes, ticks, and data labels when units allow (also called numberFormat)."
+about = "Default notation style for numeric values on axes, ticks, and data labels when units allow (also called numberFormat); digit alignment follows look."
 type = "choice"
 open = true
 identity = false
@@ -527,13 +545,13 @@ source = ["svg2", "vegalite-mark", "d2-style"]
 [[field]]
 id = "canvas-width"
 group = "layout"
-about = "Reference width of the graphic's coordinate space; when set, px values scale to this width instead of standard 96 dpi CSS px."
+about = "Reference width of the graphic's coordinate space; when set, px values scale to this width instead of standard 96 dpi CSS px (for example 1000 in wip)."
 type = "number"
 unit = "px"
 min = 1
 identity = false
 check = "code"
-source = ["lucide", "urban"]
+source = ["lucide", "urban", "wip"]
 
 [[field]]
 id = "aspect"
@@ -543,12 +561,14 @@ type = "choice"
 open = true
 identity = false
 check = "code"
-source = ["lucide", "matplotlib"]
+source = ["lucide", "matplotlib", "one-shot", "most-satisfying-animation"]
 values = [
   { id = "1:1", about = "square canvas" },
   { id = "4:3", about = "classic editorial chart proportion" },
   { id = "16:9", about = "widescreen chart, diagram, or card proportion" },
   { id = "3:2", about = "medium landscape proportion" },
+  { id = "4:5", about = "tall portrait feed proportion" },
+  { id = "9:16", about = "vertical mobile, shorts, or portrait overlay proportion" },
   { id = "auto", about = "height or proportions follow the content" },
 ]
 
@@ -779,3 +799,33 @@ id = "recraft-logos"
 title = "Recraft Prompt Engineering Guide — Logos and Icons"
 url = "https://www.recraft.ai/docs/prompt-engineering-guide/visual-formats/logos-and-icons.md"
 about = "minimal detail, clear geometry, restrained palette, and consistent monoline outline strokes"
+
+[[source]]
+id = "one-shot"
+title = "one-shot — craft guides and checks (Imaginative Prompting, MIT)"
+url = "https://github.com/Imaginative-Prompting/one-shot"
+about = "craft/type.md, craft/light-colour.md, craft/composition.md, and tendencies.md: solid type, vertical centre column, colour-blind checks, and 360 px test"
+
+[[source]]
+id = "wip"
+title = "wip — frame-accurate media review and markup (Imaginative Prompting, MIT)"
+url = "https://github.com/Imaginative-Prompting/wip"
+about = "normalized 1000-unit markup coordinates, round caps/joins, and Okabe-Ito six-swatch overlay palette"
+
+[[source]]
+id = "video-to-scene"
+title = "video-to-scene — 3D explainer viewer (Imaginative Prompting, MIT)"
+url = "https://github.com/Imaginative-Prompting/video-to-scene"
+about = "bordered part pills with Okabe-Ito accents and dark timed callout pills with haloed knee leader stems"
+
+[[source]]
+id = "de-kat-windmill"
+title = "de-kat-windmill — interactive explainer HUD (Imaginative Prompting, MIT)"
+url = "https://github.com/Imaginative-Prompting/de-kat-windmill"
+about = "dark translucent chip overlays and Okabe-Ito provenance pills"
+
+[[source]]
+id = "most-satisfying-animation"
+title = "most-satisfying-animation — phone review and world checks (Imaginative Prompting, CC BY 4.0 / MIT)"
+url = "https://github.com/Imaginative-Prompting/most-satisfying-animation"
+about = "phone_review.py 9:16 platform UI safe-zone mask (bottom 20%, right 14%) and WORLDS-BUILD / NEON-TEMPLE ~3-4 px pattern floor"
