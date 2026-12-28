@@ -1,0 +1,781 @@
+# What can be decided for graphics. The layout is described in cds/docs/LAYOUT.md.
+contract = 1
+category = "graphic"
+shape = "fields"
+about = "How exact graphics look: charts, diagrams, icons, infographics, cards."
+
+[[group]]
+id = "essence"
+about = "What a graphic style is at its core; filling these three fields gives a usable entry."
+
+[[group]]
+id = "construction"
+about = "Visual base, geometry, projection, paint layers, stroke weight, and corner rounding."
+
+[[group]]
+id = "colour"
+about = "Colour discipline, canvas ground, and non-text mark contrast."
+
+[[group]]
+id = "typography"
+about = "How titles, labels, legends, numbers, and source lines sit inside a graphic."
+
+[[group]]
+id = "charts"
+about = "Frames, grids, ticks, baselines, and data marks for charts."
+
+[[group]]
+id = "diagrams"
+about = "Connector routing, arrowheads, node shapes, flow direction, and containers for diagrams."
+
+[[group]]
+id = "linework"
+about = "Fine stroke endings, corner joins, dashes, and fill opacity."
+
+[[group]]
+id = "layout"
+about = "Canvas width, proportions, safe area, and element spacing."
+
+# --- Group 1: essence ---
+
+[[field]]
+id = "character"
+group = "essence"
+about = "The few adjectives that fit this graphic style, strongest first (for example austere, editorial, geometric, playful)."
+type = "list"
+identity = true
+check = "model"
+source = ["chartjunk", "slava", "axismaps", "openai-image-prompting"]
+
+[[field]]
+id = "signature"
+group = "essence"
+about = "The one visual trait by which someone would recognise a graphic of this style among a hundred (such as open-gap monoline icons or a top accent rule over muted bars)."
+type = "text"
+identity = true
+check = "model"
+source = ["chartjunk", "slava", "urban", "recraft-logos"]
+
+[[field]]
+id = "never"
+group = "essence"
+about = "What graphics in this style must never be or do; pairing a prohibition with its positive replacement helps models follow it (for example never use drop shadows; use flat matte fills)."
+type = "list"
+identity = true
+check = "model"
+source = ["chartjunk", "wcag", "gemini-image-gen", "bfl-flux2", "claude-prompting", "recraft-v4"]
+
+# --- Group 2: construction ---
+
+[[field]]
+id = "look"
+group = "construction"
+about = "Shared visual base (cdsl) supplying ground, ink, accent, palette, typefaces, elevation, and spacing scale."
+type = "ref"
+category = "look"
+identity = true
+check = "model"
+source = ["dtcg"]
+
+[[field]]
+id = "geometry"
+group = "construction"
+about = "How lines and shapes are rendered: clean mathematical paths, grid-aligned strokes, un-antialiased crisp edges, or hand-drawn sketch."
+type = "choice"
+open = true
+identity = true
+check = "model"
+source = ["svg2", "lucide", "d2-sketch"]
+values = [
+  { id = "geometric", about = "exact mathematical curves and straight edges" },
+  { id = "pixel-grid", about = "anti-aliased strokes aligned to integer grid coordinates" },
+  { id = "crisp-edges", about = "pixel-hard edges without anti-aliasing (SVG crispEdges)" },
+  { id = "sketch", about = "hand-drawn wobble and organic stroke irregularity" },
+]
+
+[[field]]
+id = "projection"
+group = "construction"
+about = "Spatial geometry and perspective system of the graphic (2D planar, isometric, orthographic, oblique, or perspective)."
+type = "choice"
+open = true
+identity = true
+check = "model"
+source = ["wiki-3d-projection"]
+values = [
+  { id = "flat", about = "2D planar drawing without a depth axis" },
+  { id = "isometric", about = "parallel projection at equal axonometric angles" },
+  { id = "orthographic", about = "straight-on parallel projection with no foreshortening" },
+  { id = "oblique", about = "front plane paired with angled parallel depth rays" },
+  { id = "perspective", about = "linear vanishing-point foreshortening" },
+]
+
+[[field]]
+id = "paint"
+group = "construction"
+about = "Which paint layers closed shapes carry (SVG fill and stroke), setting optical weight and figure-ground contrast."
+type = "choice"
+open = true
+identity = true
+check = "model"
+source = ["svg2", "lucide", "d2-style", "slava", "recraft-logos", "openai-image-prompting"]
+values = [
+  { id = "outline", about = "strokes only, no interior fill" },
+  { id = "solid", about = "filled shapes without an outer border stroke" },
+  { id = "outlined-fill", about = "filled shapes bounded by a distinct stroke" },
+  { id = "gradient", about = "linear or radial colour transitions across shapes" },
+  { id = "patterned", about = "hatch, dot, or cross-hatch pattern fill alongside or instead of solid paint" },
+]
+
+[[field]]
+id = "stroke-width"
+group = "construction"
+about = "Primary thickness of lines, connectors, and strokes at canvas-width (or standard 96 dpi CSS px when canvas-width is unset); ignored on unstroked fills when paint is solid, and 0 means no stroke."
+type = "number"
+unit = "px"
+min = 0
+identity = true
+check = "code"
+source = ["svg2", "dtcg", "lucide", "d2-style", "matplotlib"]
+
+[[field]]
+id = "radius"
+group = "construction"
+about = "Radius of right-angle corners on graphic marks, bars, icon frames, and diagram boxes (also called corner-radius, cornerRadius, or border-radius) at canvas-width (or standard 96 dpi CSS px when canvas-width is unset), overriding the referenced look's radius when set; 0 means sharp."
+type = "number"
+unit = "px"
+min = 0
+identity = true
+check = "code"
+source = ["lucide", "d2-style", "vegalite-bar", "slava"]
+
+# --- Group 3: colour ---
+
+[[field]]
+id = "colour-strategy"
+group = "colour"
+about = "How the graphic style deploys colour selectivity across marks and series (drawing hues from the referenced look's accent and palette)."
+type = "choice"
+open = true
+identity = true
+check = "model"
+source = ["urban", "carbon-palettes", "axismaps"]
+values = [
+  { id = "accent-highlight", about = "muted neutral context with one focal accent hue for the key series or node" },
+  { id = "multi-series", about = "distinct ordered colours across the palette" },
+  { id = "two-tone", about = "two contrasting hues or one hue paired with a neutral" },
+  { id = "monochrome", about = "single hue varied by tints, shades, and opacity" },
+  { id = "achromatic", about = "black, white, and neutral greys only" },
+]
+
+[[field]]
+id = "polarity"
+group = "colour"
+about = "Light or dark polarity sublevel of look (switching ground, surface, ink, muted ink, border, and palette together); omit to inherit look's default polarity."
+type = "choice"
+identity = false
+check = "code"
+source = ["carbon-palettes"]
+values = [
+  { id = "light", about = "light ground with dark foreground tokens from the light sublevel of look" },
+  { id = "dark", about = "dark ground with light foreground tokens from the dark sublevel of look" },
+]
+
+[[field]]
+id = "canvas-ground"
+group = "colour"
+about = "Canvas backing behind the graphic: transparent or an opaque ground or surface from the active polarity of look."
+type = "choice"
+open = true
+identity = false
+check = "code"
+source = ["vegalite-config"]
+values = [
+  { id = "transparent", about = "no background fill; sits directly on its host surface" },
+  { id = "look-ground", about = "opaque primary ground from the active polarity of look" },
+  { id = "look-surface", about = "opaque elevated card surface from the active polarity of look" },
+]
+
+[[field]]
+id = "mark-contrast-min"
+group = "colour"
+about = "Minimum luminance contrast ratio between meaningful non-text marks or strokes and adjacent ground (WCAG 1.4.11 sets 3)."
+type = "number"
+unit = "ratio"
+min = 1
+max = 21
+identity = false
+check = "code"
+source = ["wcag"]
+
+# --- Group 4: typography ---
+
+[[field]]
+id = "label-placement"
+group = "typography"
+about = "How series, slices, and elements are identified."
+type = "choice"
+open = true
+identity = true
+check = "model"
+source = ["urban", "carbon"]
+values = [
+  { id = "direct", about = "labels placed directly on or next to marks and edges" },
+  { id = "legend", about = "identified through a separate legend key" },
+  { id = "mixed", about = "direct labels where clear, with legend or callout fallback" },
+  { id = "none", about = "no text labels inside the graphic" },
+]
+
+[[field]]
+id = "title-align"
+group = "typography"
+about = "Alignment of the title and subtitle block inside the graphic (also called title anchor), or 'none' when titles live outside in surrounding prose."
+type = "choice"
+identity = true
+check = "model"
+source = ["urban", "vegalite-title"]
+values = [
+  { id = "left", about = "flush left (start anchor)" },
+  { id = "centre", about = "centred above the graphic (middle anchor)" },
+  { id = "right", about = "flush right (end anchor)" },
+  { id = "none", about = "no title inside the graphic" },
+]
+
+[[field]]
+id = "source-line"
+group = "typography"
+about = "Whether and where data source attribution and footnotes sit inside the graphic."
+type = "choice"
+identity = true
+check = "model"
+source = ["urban"]
+values = [
+  { id = "footer-left", about = "source and notes flush left at the bottom" },
+  { id = "footer-split", about = "source flush left, mark or attribution flush right" },
+  { id = "omitted", about = "no source line inside the graphic" },
+]
+
+[[field]]
+id = "legend-position"
+group = "typography"
+about = "Where a legend sits relative to the graphic when label-placement draws one (also called legend orient)."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["urban", "vegalite-legend", "matplotlib"]
+values = [
+  { id = "top", about = "horizontal strip above the plot or diagram" },
+  { id = "bottom", about = "horizontal strip below the plot or diagram" },
+  { id = "left", about = "vertical column to the left" },
+  { id = "right", about = "vertical column to the right" },
+  { id = "inside", about = "placed inside an open corner of the plot area" },
+]
+
+[[field]]
+id = "number-format"
+group = "typography"
+about = "Default notation style for numeric values on axes, ticks, and data labels when units allow (also called numberFormat)."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["vegalite-config", "carbon"]
+values = [
+  { id = "compact-si", about = "short scale with SI or magnitude suffix (for example 12k, 1.5M)" },
+  { id = "grouped", about = "full digits with thousands separator" },
+  { id = "plain", about = "raw ungrouped digits" },
+  { id = "scientific", about = "exponential notation (for example 1.2e4)" },
+]
+
+# --- Group 5: charts ---
+
+[[field]]
+id = "spines"
+group = "charts"
+about = "Which border or axis domain lines are drawn around the plot area (also called domain; governs non-data frame ink); empty list [] means no spines."
+type = "choices"
+identity = true
+check = "model"
+source = ["matplotlib", "vegalite-axis", "carbon", "chartjunk"]
+values = [
+  { id = "bottom", about = "bottom x-axis baseline" },
+  { id = "left", about = "left y-axis baseline" },
+  { id = "top", about = "top frame line" },
+  { id = "right", about = "right frame line" },
+]
+
+[[field]]
+id = "gridlines"
+group = "charts"
+about = "Which reference gridlines are drawn behind marks."
+type = "choice"
+identity = true
+check = "model"
+source = ["matplotlib", "vegalite-axis", "carbon", "chartjunk"]
+values = [
+  { id = "none", about = "no gridlines" },
+  { id = "value-axis", about = "major lines perpendicular to the quantitative axis only" },
+  { id = "category-axis", about = "major lines along the category or time axis only" },
+  { id = "both", about = "major gridlines on both axes" },
+  { id = "major-and-minor", about = "both major and minor subdivision gridlines" },
+]
+
+[[field]]
+id = "ticks"
+group = "charts"
+about = "Placement of tick marks along axes."
+type = "choice"
+identity = false
+check = "model"
+source = ["matplotlib", "carbon"]
+values = [
+  { id = "none", about = "no tick marks; labels align directly to grid or baseline" },
+  { id = "outside", about = "ticks point away from the plot area" },
+  { id = "inside", about = "ticks point into the plot area" },
+  { id = "cross", about = "ticks cross the axis line" },
+]
+
+[[field]]
+id = "zero-baseline"
+group = "charts"
+about = "When a quantitative axis must start at zero."
+type = "choice"
+identity = false
+check = "model"
+source = ["urban", "vegalite-scale"]
+values = [
+  { id = "always-for-length", about = "zero required for bars and areas; lines may fit data range" },
+  { id = "always", about = "every quantitative axis includes zero" },
+  { id = "data-range", about = "axes fit the observed data range" },
+]
+
+[[field]]
+id = "curve-interpolation"
+group = "charts"
+about = "How consecutive data points are joined in line and area charts (also called interpolate or curve)."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["vegalite-line", "mermaid-flowchart"]
+values = [
+  { id = "linear", about = "straight segments from point to point" },
+  { id = "monotone", about = "smooth curve preserving monotonicity without overshoot" },
+  { id = "step", about = "horizontal-then-vertical staircase" },
+  { id = "cardinal", about = "smooth spline passing through each data point" },
+]
+
+[[field]]
+id = "point-markers"
+group = "charts"
+about = "When individual data points carry dot or symbol markers on line charts."
+type = "choice"
+identity = false
+check = "model"
+source = ["vegalite-line"]
+values = [
+  { id = "none", about = "continuous line with no vertex markers" },
+  { id = "all", about = "marker at every data point" },
+  { id = "endpoints-only", about = "marker only on the first and last points" },
+  { id = "sparse", about = "markers only on highlighted or directly labeled points" },
+]
+
+# --- Group 6: diagrams ---
+
+[[field]]
+id = "connector-routing"
+group = "diagrams"
+about = "Path shape used for edges between diagram nodes (also called splines or edge curve)."
+type = "choice"
+open = true
+identity = true
+check = "model"
+source = ["graphviz-splines", "d2-layouts", "mermaid-flowchart"]
+values = [
+  { id = "orthogonal", about = "axis-aligned segments with crisp 90-degree bends" },
+  { id = "step-rounded", about = "orthogonal segments with rounded elbows" },
+  { id = "curved", about = "smooth curved arcs or splines" },
+  { id = "straight", about = "direct point-to-point line segments" },
+]
+
+[[field]]
+id = "arrowhead"
+group = "diagrams"
+about = "Marker symbol drawn at the target end of directed connectors (SVG markers)."
+type = "choice"
+open = true
+identity = true
+check = "model"
+source = ["svg2", "d2-connections"]
+values = [
+  { id = "solid-triangle", about = "filled triangular arrow tip" },
+  { id = "open-chevron", about = "unfilled two-line V tip" },
+  { id = "dot", about = "filled circular endpoint" },
+  { id = "diamond", about = "diamond marker for composition or branching" },
+  { id = "none", about = "undirected line with no tip marker" },
+]
+
+[[field]]
+id = "node-shape"
+group = "diagrams"
+about = "Default silhouette for diagram entities."
+type = "choice"
+open = true
+identity = true
+check = "model"
+source = ["d2-shapes"]
+values = [
+  { id = "rectangle", about = "box using the entry's radius" },
+  { id = "pill", about = "fully rounded stadium capsule" },
+  { id = "circle", about = "circular node" },
+  { id = "diamond", about = "decision or branch diamond" },
+  { id = "plain-label", about = "text label with no enclosing box" },
+]
+
+[[field]]
+id = "flow-direction"
+group = "diagrams"
+about = "Primary reading direction along which a diagram progresses."
+type = "choice"
+identity = false
+check = "model"
+source = ["d2-layouts", "mermaid-flowchart"]
+values = [
+  { id = "left-to-right", about = "inputs on the left flowing rightward" },
+  { id = "top-to-bottom", about = "inputs or roots at the top flowing downward" },
+  { id = "right-to-left", about = "inputs on the right flowing leftward" },
+  { id = "bottom-to-top", about = "roots at the bottom flowing upward" },
+]
+
+[[field]]
+id = "container-style"
+group = "diagrams"
+about = "How nested groups, clusters, or system boundaries are drawn."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["d2-containers", "d2-style"]
+values = [
+  { id = "outlined-band", about = "thin solid frame with optional light backdrop" },
+  { id = "filled-zone", about = "tinted backdrop zone without an outer border" },
+  { id = "dashed-boundary", about = "dashed perimeter enclosing member nodes" },
+  { id = "none", about = "spatial grouping only, no drawn enclosure" },
+]
+
+# --- Group 7: linework ---
+
+[[field]]
+id = "line-cap"
+group = "linework"
+about = "Shape at the ends of open paths (SVG stroke-linecap, DTCG lineCap)."
+type = "choice"
+identity = true
+check = "code"
+source = ["svg2", "dtcg", "lucide", "vegalite-axis", "matplotlib"]
+values = [
+  { id = "butt", about = "cut square right at the endpoint" },
+  { id = "round", about = "semicircular cap extending by half the stroke width" },
+  { id = "square", about = "square cap extending by half the stroke width" },
+]
+
+[[field]]
+id = "line-join"
+group = "linework"
+about = "Corner shape where two stroked segments meet (SVG stroke-linejoin)."
+type = "choice"
+identity = true
+check = "code"
+source = ["svg2", "lucide", "vegalite-mark"]
+values = [
+  { id = "miter", about = "sharp pointed corner up to the miter limit" },
+  { id = "round", about = "rounded corner with radius equal to half the stroke width" },
+  { id = "bevel", about = "flat chamfered corner" },
+]
+
+[[field]]
+id = "dash-style"
+group = "linework"
+about = "Stroke pattern for reference lines, boundaries, or secondary connectors (SVG stroke-dasharray, DTCG strokeStyle); container-style = 'dashed-boundary' uses this pattern when set."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["svg2", "dtcg", "d2-style"]
+values = [
+  { id = "solid", about = "continuous unbroken stroke" },
+  { id = "dashed", about = "even or long dashes separated by clear gaps" },
+  { id = "dotted", about = "short dot-length strokes at regular intervals" },
+  { id = "dash-dot", about = "alternating long dash and short dot" },
+]
+
+[[field]]
+id = "fill-opacity"
+group = "linework"
+about = "Default fill opacity for filled marks, bands, and diagram containers (SVG fill-opacity)."
+type = "number"
+unit = "percent"
+min = 0
+max = 100
+identity = false
+check = "code"
+source = ["svg2", "vegalite-mark", "d2-style"]
+
+# --- Group 8: layout ---
+
+[[field]]
+id = "canvas-width"
+group = "layout"
+about = "Reference width of the graphic's coordinate space; when set, px values scale to this width instead of standard 96 dpi CSS px."
+type = "number"
+unit = "px"
+min = 1
+identity = false
+check = "code"
+source = ["lucide", "urban"]
+
+[[field]]
+id = "aspect"
+group = "layout"
+about = "Default width-to-height ratio, or 'auto' when content sets height or proportions."
+type = "choice"
+open = true
+identity = false
+check = "code"
+source = ["lucide", "matplotlib"]
+values = [
+  { id = "1:1", about = "square canvas" },
+  { id = "4:3", about = "classic editorial chart proportion" },
+  { id = "16:9", about = "widescreen chart, diagram, or card proportion" },
+  { id = "3:2", about = "medium landscape proportion" },
+  { id = "auto", about = "height or proportions follow the content" },
+]
+
+[[field]]
+id = "padding"
+group = "layout"
+about = "Clear safe zone kept inside the outer edge of the graphic canvas at canvas-width (or 96 dpi CSS px when unset)."
+type = "number"
+unit = "px"
+min = 0
+identity = false
+check = "code"
+source = ["lucide", "vegalite-config", "slava"]
+
+[[field]]
+id = "element-gap"
+group = "layout"
+about = "Minimum visual separation kept between distinct shapes, icon strokes, bars, or diagram nodes at canvas-width (or 96 dpi CSS px when unset)."
+type = "number"
+unit = "px"
+min = 0
+identity = false
+check = "model"
+source = ["lucide"]
+
+# --- Sources ---
+
+[[source]]
+id = "svg2"
+title = "Scalable Vector Graphics (SVG) 2 — Chapter 13: Painting"
+url = "https://www.w3.org/TR/SVG2/painting.html"
+about = "fill, stroke, stroke-width, stroke-linecap, stroke-linejoin, stroke-dasharray, fill-opacity, markers, and shape-rendering"
+
+[[source]]
+id = "dtcg"
+title = "Design Tokens Format Module 2025.10"
+url = "https://www.designtokens.org/tr/2025.10/format/"
+about = "color, dimension, strokeStyle (dashArray, lineCap), and border token types"
+
+[[source]]
+id = "wcag"
+title = "WCAG 2.2 Understanding Success Criterion 1.4.11: Non-text Contrast"
+url = "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html"
+about = "3:1 minimum contrast ratio for graphical objects and avoiding overly thin faint strokes"
+
+[[source]]
+id = "lucide"
+title = "Lucide Icon Design Principles"
+url = "https://lucide.dev/contribute/icons/design-principles"
+about = "24x24 pixel grid, 1px safe-zone padding, 2px stroke width, round caps and joins, corner radii, and 2px element spacing"
+
+[[source]]
+id = "urban"
+title = "Urban Institute Data Visualization Style Guide"
+url = "https://urbaninstitute.github.io/graphics-styleguide/"
+about = "chart parts, title alignment, direct labeling vs top legend, highlight vs muted colour strategy, zero baselines, and source lines"
+
+[[source]]
+id = "carbon"
+title = "IBM Carbon Design System — Chart Anatomy"
+url = "https://www.carbondesignsystem.com/building-blocks/data-visualization/chart-anatomy"
+about = "graph frame, axes, ticks, grid density, callout labels, and big-number KPI layout"
+
+[[source]]
+id = "carbon-palettes"
+title = "IBM Carbon Design System — Color Palettes"
+url = "https://www.carbondesignsystem.com/building-blocks/data-visualization/color-palettes"
+about = "categorical, monochromatic, sequential, diverging, and alert data-visualization palettes"
+
+[[source]]
+id = "axismaps"
+title = "Axis Maps Cartography Guide — Visual Variables"
+url = "https://www.axismaps.com/guide/visual-variables"
+about = "Bertin's retinal variables (position, size, shape, value, hue, orientation, texture) and selective vs associative perception"
+
+[[source]]
+id = "chartjunk"
+title = "Chartjunk (Wikipedia) — Tufte Data-Ink Ratio and Criticism"
+url = "https://en.wikipedia.org/wiki/Chartjunk"
+about = "Tufte's data-ink ratio, chartjunk critique, and empirical debate on visual memorability"
+
+[[source]]
+id = "slava"
+title = "Optical Effects in User Interfaces — Slava Shestopalov"
+url = "https://slavashestopalov.com/optical-effects-user-interfaces/"
+about = "optical weight, blur-test density balance, alignment overshoot, and continuous corner rounding"
+
+[[source]]
+id = "vegalite-config"
+title = "Vega-Lite Configuration"
+url = "https://vega.github.io/vega-lite/docs/config.html"
+about = "view background, padding, numberFormat, and theme configuration"
+
+[[source]]
+id = "vegalite-title"
+title = "Vega-Lite Title"
+url = "https://vega.github.io/vega-lite/docs/title.html"
+about = "title align (left, center, right) and anchor (start, middle, end)"
+
+[[source]]
+id = "vegalite-mark"
+title = "Vega-Lite Mark"
+url = "https://vega.github.io/vega-lite/docs/mark.html"
+about = "standard mark properties including fillOpacity, strokeWidth, strokeCap, and strokeJoin"
+
+[[source]]
+id = "vegalite-bar"
+title = "Vega-Lite Bar"
+url = "https://vega.github.io/vega-lite/docs/bar.html"
+about = "bar mark properties including cornerRadius"
+
+[[source]]
+id = "vegalite-line"
+title = "Vega-Lite Line"
+url = "https://vega.github.io/vega-lite/docs/line.html"
+about = "line interpolate methods (linear, step, basis, cardinal, monotone) and point markers"
+
+[[source]]
+id = "vegalite-axis"
+title = "Vega-Lite Axis"
+url = "https://vega.github.io/vega-lite/docs/axis.html"
+about = "domain lines, gridlines, and axis orientation"
+
+[[source]]
+id = "vegalite-scale"
+title = "Vega-Lite Scale"
+url = "https://vega.github.io/vega-lite/docs/scale.html"
+about = "zero baseline default for non-ranged bar and area scales"
+
+[[source]]
+id = "vegalite-legend"
+title = "Vega-Lite Legend"
+url = "https://vega.github.io/vega-lite/docs/legend.html"
+about = "legend types and orientation"
+
+[[source]]
+id = "d2-style"
+title = "D2 Tour — Styles"
+url = "https://d2lang.com/tour/style/"
+about = "stroke, fill, fill-pattern, stroke-width, stroke-dash, border-radius, and opacity"
+
+[[source]]
+id = "d2-layouts"
+title = "D2 Tour — Layouts"
+url = "https://d2lang.com/tour/layouts/"
+about = "hierarchical, orthogonal, sequence, grid, and cycle layouts and flow direction"
+
+[[source]]
+id = "d2-shapes"
+title = "D2 Tour — Shapes"
+url = "https://d2lang.com/tour/shapes/"
+about = "node shape catalogue (rectangle, circle, diamond, oval, hexagon, callout)"
+
+[[source]]
+id = "d2-connections"
+title = "D2 Tour — Connections"
+url = "https://d2lang.com/tour/connections/"
+about = "directed connections and arrowhead shapes (triangle, diamond)"
+
+[[source]]
+id = "d2-containers"
+title = "D2 Tour — Containers"
+url = "https://d2lang.com/tour/containers/"
+about = "nested diagram containers and boundary labels"
+
+[[source]]
+id = "d2-sketch"
+title = "D2 Tour — Sketch (Hand-drawn)"
+url = "https://d2lang.com/tour/sketch/"
+about = "hand-drawn vs crisp geometric rendering mode"
+
+[[source]]
+id = "graphviz-splines"
+title = "Graphviz Attribute — splines"
+url = "https://graphviz.org/docs/attrs/splines/"
+about = "edge routing modes: ortho, curved, line, polyline, spline, and none"
+
+[[source]]
+id = "matplotlib"
+title = "Customizing Matplotlib with style sheets and rcParams"
+url = "https://matplotlib.org/stable/users/explain/customizing.html"
+about = "axes.spines, axes.grid (axis, which), xtick.direction, lines.linewidth, lines.solid_capstyle, axes.prop_cycle, and figure.figsize"
+
+[[source]]
+id = "wiki-3d-projection"
+title = "3D projection (Wikipedia)"
+url = "https://en.wikipedia.org/wiki/3D_projection"
+about = "parallel, orthographic, isometric, oblique, and perspective graphical projections"
+
+[[source]]
+id = "mermaid-flowchart"
+title = "Mermaid Flowchart Syntax"
+url = "https://mermaid.js.org/syntax/flowchart.html"
+about = "flowchart directions and edge curve styles (basis, cardinal, linear, monotoneX, step)"
+
+[[source]]
+id = "gemini-image-gen"
+title = "Nano Banana image generation — Gemini API"
+url = "https://aistudio.google.com/docs/image-generation"
+about = "API revision 2026-05-20: context/purpose framing, quoted text, semantic positive phrasing over bare negatives, and transparent PNG parameters"
+
+[[source]]
+id = "openai-image-prompting"
+title = "Image prompting — OpenAI API"
+url = "https://developers.openai.com/api/docs/guides/image-prompting"
+about = "artifact-spec prompts for diagrams, charts, and logos; silhouette simplicity; literal labels; SVG and transparent output"
+
+[[source]]
+id = "bfl-flux2"
+title = "Prompting Guide — FLUX.2 [pro] & [max]"
+url = "https://docs.bfl.ai/guides/prompting_guide_flux2"
+about = "positive-only prompts (no negative prompts), word order, object-bound hex colours, and JSON infographic schema"
+
+[[source]]
+id = "claude-prompting"
+title = "Prompting best practices — Claude Platform Docs"
+url = "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+about = "2026-10-21: explicit output format, context/why, positive instructions instead of negatives, and 3-5 examples"
+
+[[source]]
+id = "recraft-v4"
+title = "Recraft V4.1 API: Model IDs, Prices, and Examples"
+url = "https://www.recraft.ai/docs/api-reference/models/recraft-v4-1.md"
+about = "May 2026: native SVG vector generation (recraftv4_1_vector), style references, and negative_prompt omitted"
+
+[[source]]
+id = "recraft-logos"
+title = "Recraft Prompt Engineering Guide — Logos and Icons"
+url = "https://www.recraft.ai/docs/prompt-engineering-guide/visual-formats/logos-and-icons.md"
+about = "minimal detail, clear geometry, restrained palette, and consistent monoline outline strokes"
