@@ -1,0 +1,50 @@
+# What counts when no entry, no style and no word sets a field. An entry changes any of it.
+# How a shape is painted, and the grid of an icon, depend on what is drawn; the generator decides.
+contract = 1
+
+[graphic]
+geometry = "geometric"
+projection = "flat"
+stroke-width = 2
+line-cap = "round"
+line-join = "round"
+dash-style = "solid"
+fill-opacity = 100
+
+colour-strategy = "multi-series"
+canvas-ground = "look-ground"
+mark-contrast-min = 3
+
+label-placement = "direct"
+label-backing = "none"
+title-align = "left"
+source-line = "footer-split"
+legend-position = "top"
+number-format = "grouped"
+
+spines = ["bottom"]
+gridlines = "value-axis"
+ticks = "none"
+zero-baseline = "always-for-length"
+curve-interpolation = "linear"
+point-markers = "sparse"
+
+connector-routing = "step-rounded"
+arrowhead = "solid-triangle"
+node-shape = "rectangle"
+flow-direction = "left-to-right"
+container-style = "outlined-band"
+
+canvas-width = 640
+aspect = "auto"
+padding = 24
+element-gap = 12
+
+# Grid lines and frames stay behind the marks. Where a line itself carries meaning, the generator
+# darkens it until it can be seen.
+[look]
+border = "#cbd5e1"
+
+# Only what differs on a dark ground.
+[dark.look]
+border = "#64748b"

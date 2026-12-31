@@ -7,8 +7,8 @@
 | Family | `cds` (content design system): what is made to last and what generators draw from |
 | Letter | `g`, graphics |
 | Belongs here | exact graphic styles: charts, diagrams, icons, infographics, cards, callout overlays, picture markups |
-| Serves | graphics generators (graphics) and other generators that draw exact graphics (see `cdsa/LOADING.md`) |
-| Does not belong here | shared visual base (`cdsl`, looks); brand marks (`cdsb`, brand); pictures (`cdsi`, images); motion (`cdsm`); wording (`cdst`); decks (`cdsd`), pages (`cdsp`), UI (`cdsu`), CAD (`cdsc`); generated media (generators) |
+| Serves | `cgsg` (graphics) and other generators that draw exact graphics (see `cdsa/LOADING.md`) |
+| Does not belong here | shared visual base (`cdsl`, looks); brand marks (`cdsb`, brand); pictures (`cdsi`, images); motion (`cdsm`); wording (`cdst`); decks (`cdsd`), pages (`cdsp`), UI (`cdsu`), CAD (`cdsc`); generated media (`cgs`) |
 
 ## Layout
 
@@ -20,3 +20,5 @@
 | [shared/](shared/README.md) | descriptions combined with any entry (`a + b`) |
 
 This repository follows the shared design layout (`cds/docs/LAYOUT.md`), concept (`cds/docs/CONCEPT.md`), and improvement loop (`cds/docs/LOOP.md`).
+
+`cds check .` checks this repository; `cds` comes from <https://git.corbet.ch/corbet-design/cln-cds>.

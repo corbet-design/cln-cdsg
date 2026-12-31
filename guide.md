@@ -7,7 +7,7 @@
 What lives next door:
 - Base colour roles, typefaces, elevation, and spacing live in `cdsl` (`look`); marks and core brand hues in `cdsb`.
 - Pictures and diegetic lettering (`text-in-image`) live in `cdsi`; motion and camera paths in `cdsm`; wording and `heading-case` in `cdst`.
-- Decks (`cdsd`), pages (`cdsp`), UI (`cdsu`), physical parts (`cdsc`), and generated media (generators).
+- Decks (`cdsd`), pages (`cdsp`), UI (`cdsu`), physical parts (`cdsc`), and generated media (`cgs`).
 
 ## 2. Starting with `essence` and `construction`
 
